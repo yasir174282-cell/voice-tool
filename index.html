@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Voice Studio — Password Protected</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="theme-color" content="#0b1220" />
+</head>
+<body>
+  <!-- Login Screen -->
+  <div id="login-screen" class="screen">
+    <div class="card">
+      <h2>🔒 لاگ اِن</h2>
+      <p class="muted">ویب کھولنے کے لئے پاس ورڈ درج کریں</p>
+      <input type="password" id="password-input" placeholder="Password" autocomplete="current-password" />
+      <button id="login-btn">داخل ہوں</button>
+      <p id="login-error" class="error"></p>
+      <p class="tiny">Default: <code>y@sir1w66</code></p>
+    </div>
+  </div>
+
+  <!-- App Screen -->
+  <div id="app-screen" class="screen hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">🎙️</span>
+        <h1>Voice Studio</h1>
+      </div>
+      <div class="actions">
+        <button id="export-history" class="ghost">🧾 ہسٹری ایکسپورٹ</button>
+        <button id="logout-btn" class="danger">لاگ آؤٹ</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- Password settings -->
+      <div class="card">
+        <h3>🔑 پاس ورڈ سیٹنگ</h3>
+        <div class="row">
+          <input type="password" id="current-password" placeholder="موجودہ پاس ورڈ" />
+          <input type="password" id="new-password" placeholder="نیا پاس ورڈ" />
+        </div>
+        <button id="change-password-btn">پاس ورڈ تبدیل کریں</button>
+        <p id="password-change-msg" class="info"></p>
+        <div class="row wrap">
+          <button id="email-pass-btn" class="ghost">✉️ پاس ورڈ ای میل کریں</button>
+          <a id="mailto-pass" class="link tiny" href="#">(MailTo بیک اَپ)</a>
+        </div>
+      </div>
+
+      <!-- TTS panel -->
+      <div class="card">
+        <h3>🗣️ متن سے آواز (TTS)</h3>
+        <textarea id="text-input" rows="6" placeholder="یہاں ٹیکسٹ لکھیں..."></textarea>
+
+        <label for="lang-select">زبان / Language</label>
+        <select id="lang-select">
+          <option value="ur">Urdu (ur)</option>
+          <option value="pa">Punjabi (pa)</option>
+          <option value="en">English (en)</option>
+        </select>
+
+        <label for="voice-style">آواز کی قسم / Voice Style</label>
+        <select id="voice-style">
+          <option value="male">Male (Normal)</option>
+          <option value="deep">Male (Deep)</option>
+          <option value="female">Female (Soft)</option>
+          <option value="tom">Talking Tom (Funny)</option>
+          <option value="chipmunk">Cartoon (Chipmunk)</option>
+          <option value="robot">Robot</option>
+          <option value="echo">Echo Effect</option>
+        </select>
+
+        <div class="row wrap">
+          <button id="generate-btn">🎧 چلائیں</button>
+          <button id="download-btn" disabled>⬇️ MP3 ڈاؤن لوڈ</button>
+        </div>
+
+        <audio id="audio-player" controls class="full hidden"></audio>
+        <p class="tiny muted">Note: یہ ڈیمو Google Translate TTS (غیر سرکاری) استعمال کرتا ہے؛ آواز کے اسٹائل Web Audio کے ایفیکٹس سے لگتے ہیں۔</p>
+      </div>
+
+      <!-- History -->
+      <div class="card">
+        <h3>🧾 لیرکس ہسٹری</h3>
+        <ul id="history-list"></ul>
+        <div class="row wrap">
+          <button id="clear-history-btn" class="danger">ہسٹری صاف کریں</button>
+          <button id="email-history-btn" class="ghost">✉️ ہسٹری ای میل کریں</button>
+          <a id="mailto-history" class="link tiny" href="#">(MailTo بیک اَپ)</a>
+        </div>
+      </div>
+
+      <!-- Email settings (optional) -->
+      <div class="card">
+        <h3>✉️ ای میل بیک اَپ (اختیاری)</h3>
+        <p class="muted">اگر آپ EmailJS استعمال کرنا چاہیں تو نیچے IDs ڈالیں۔ اگر خالی چھوڑ دیں تو MailTo بیک اَپ کام کرے گا۔</p>
+        <div class="row">
+          <input type="text" id="email-to" placeholder="آپ کا ای میل" value="yasir174282@gmail.com"/>
+        </div>
+        <div class="row">
+          <input type="text" id="emailjs-service" placeholder="EmailJS Service ID (optional)" />
+          <input type="text" id="emailjs-template" placeholder="EmailJS Template ID (optional)" />
+        </div>
+        <div class="row">
+          <input type="text" id="emailjs-key" placeholder="EmailJS Public Key (optional)" />
+        </div>
+        <p class="tiny muted">EmailJS استعمال کرنے کیلئے: <a href="https://www.emailjs.com/" target="_blank">emailjs.com</a> پر مفت اکاؤنٹ بنائیں، Service/Template/Public Key حاصل کریں، پھر یہاں ڈال دیں۔</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
